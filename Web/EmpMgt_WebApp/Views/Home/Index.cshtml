@@ -1,0 +1,13 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/Employee/Employee.js"></script>
+
+<button onclick="window.location.href='/Home/Form?EmpId=0'">New Employee</button>
+<br /><br />
+<h2>Employee Table</h2>
+<div class="row">
+    <table id="grdEmp" style="width:100%" class="display"></table>
+</div>

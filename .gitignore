@@ -1,0 +1,13 @@
+# SQL Server database files
+*.mdf
+*.ldf
+
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# NuGet packages
+packages/

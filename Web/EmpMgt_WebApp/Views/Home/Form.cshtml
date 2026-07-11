@@ -1,0 +1,52 @@
+﻿@{
+    ViewBag.Title = "Form";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model EmpMgt_WebApp.Models.Employee
+
+<h2 align="center">Form</h2>
+<hr>
+
+<label for="EmpId"><b>Empolyee Id:</b></label>
+<input type="text" id="EmpId" name="EmpId" readonly>
+<br>
+<br>
+<script>
+    if (@Model.EmpId == 0)
+        $("#EmpId").val("");
+    else
+        $("#EmpId").val(@Model.EmpId);
+</script>
+
+<label for="EmpName"><b>Employee Name:</b></label>
+<input type="text" id="EmpName" name="EmpName" value="@Model.EmpName">
+<br>
+<br>
+
+<label for="DOB"><b>Date of Birth:</b></label>
+<input type="date" id="DOB" value="@Model.Dob">
+<br>
+<br>
+
+<label for="MobNo"><b>Mobile No.</b></label>
+<input type="text" id="MobNo" value="@Model.MobNo" />
+
+<script>
+    document.getElementById("MobNo").addEventListener("input", function (e) {
+        this.value = this.value.replace(/[^0-9]/g, "");
+    });</script>
+
+<br>
+<br>
+
+@* Script declare here for geting the department from data base *@
+<script src="~/Content/Employee/Employee.js"></script>
+
+<label for="DeptId"><b>Depatrment:</b></label>
+<select id="DeptId"></select>
+<br>
+<br>
+
+<button id="btnSave" onclick="EmpSave()">Save</button>
+<button id="btnCancel" onclick="window.location.href='Index'">Cancel</button>

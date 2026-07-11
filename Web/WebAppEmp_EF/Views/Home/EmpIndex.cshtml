@@ -1,0 +1,50 @@
+﻿@model IEnumerable<WebAppEmp_EF.Employee>
+
+@{
+    ViewBag.Title = "EmpIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>EmpIndex</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.EmpName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Dob)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MobNo)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DeptId)
+        </th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.EmpName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Dob)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.MobNo)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.DeptId)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Empid }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Empid })
+        </td>
+    </tr>
+}
+
+</table>
